@@ -14,21 +14,24 @@ def decipher_engine(note):
     # värdet (dvs. det dekrypterade meddelandet)
     return(note.translate(atbash_table))
 
-# Läs det krypterade meddelandet från en fil (encrypted_message.txt)
-with open('encrypted_message.txt', 'r', encoding='utf-8') as encr_file:
-    encoded_note = encr_file.read()
+# Läs det krypterade meddelandet från en fil (in_message.txt)
+with open('in_message.txt', 'r', encoding='utf-8') as in_file:
+    encoded_note = in_file.read()
+# NB: Eftersom atbash är en självinverserande chiffer kommer programmet fungera både
+# för chiffrering och dechiffrering beroende på om in_message.txt innehåller en
+# chiffrerad text eller en ochiffrerad text
 
 # Dechiffrera meddelandet med funktionen decipher_engine()
 deciphered_note = decipher_engine(encoded_note)
 
 # Skriv ut det dechiffrerade meddelandet till skärmen
 print(deciphered_note)
-# ... och till en fil (decrypted_message.txt)
-with open('deciphered_message.txt', 'w', encoding='utf-8') as decr_file:
-    decr_file.write(deciphered_note)
+# ... och till en fil (out_message.txt)
+with open('out_message.txt', 'w', encoding='utf-8') as out_file:
+    out_file.write(deciphered_note)
 
 
-# Testar
+# Tester
 def test_decipher_engine():
     assert decipher_engine('abba') == 'zyyz'
     assert decipher_engine('Aoo blfi yzhv ziv yvolmt gl fh!') == 'All your base are belong to us!'
