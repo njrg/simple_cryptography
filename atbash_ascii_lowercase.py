@@ -1,8 +1,10 @@
 import string
 
 def decipher_engine(note):
-    # Definiera översättningstabell (translation table) för atbash-chiffret för endas
-    # små bokstäver:
+    # Definiera översättningstabell (translation table) för atbash-chiffret för
+    # endast små bokstäver (namnet "atbash" kommer från det hebreiska alfabetet, där
+    # första bokstaven Aleph (א) byts med sista bokstaven Tav (ת), andra bokstaven
+    # Beth (ב) med nästsista Shin (ש)).
     # Använd strängmetoden str.maketrans(from, to) för att mappa små bokstäver i det
     # engelska alfabetet (lagrat i variabeln ascii_lowercase som tillhandahålls av
     # modulen "string" till dess omvända ordning (genom att använde en slice som går
