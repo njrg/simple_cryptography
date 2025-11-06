@@ -1,40 +1,57 @@
-import string
+# Programmet atbash_ascii_lowercase.py krypterar och dekrypterar text med
+# atbash-chiffret, där bara små bokstäver i det engelska alfabetet byts ut och alla
+# andra tecken står kvar. Atbash-chiffret översätter varje bokstav i alfabetet med
+# den motsvarande bokstaven på samma position i ett omvänd alfabet så att a blir z
+# och z blir a, b blir y och y blir b och så vidare. Det är ett gammal chiffer som
+# redan användes i den hebreiska biblen och vars namn kommer från det hebreiska
+# alfabetet, då första bokstaven Aleph (א) byts med sista bokstaven Tav (ת) [därav
+# AT-] och andra bokstaven Beth (ב) med nästsista Shin (ש) [därav -BaSH].
+#
+# Programmet atbash_ascii_lowercase.py har ett enkelt användargränssnitt: Det läser
+# in texten från filen in_message.txt som ska ligga i samma mapp därifrån programmet
+# körs (vilket inte måste vara mappen där programmet själv befinner sig i). Texten
+# kan antingen vara okrypterad eller krypterad enligt atbash-chiffret. Programmet
+# skapar då en ny fil, out_message.txt, som innehåller då texten från in_message.txt
+# antingen i chiffrerad eller  ochiffrerad form, beroende på vad in_message.txt
+# innehöll.
+# NB: Eftersom atbash är en självinverserande chiffer fungerar programmet (och
+# funktionen atbash_cypher_engine()) både för chiffrering och dechiffrering beroende
+# på om in_message.txt innehåller en chiffrerad text eller en ochiffrerad text.
 
-def decipher_engine(note):
+from string import ascii_lowercase
+
+def atbash_cipher_engine(note):
     # Definiera översättningstabell (translation table) för atbash-chiffret för
-    # endast små bokstäver (namnet "atbash" kommer från det hebreiska alfabetet, där
-    # första bokstaven Aleph (א) byts med sista bokstaven Tav (ת), andra bokstaven
-    # Beth (ב) med nästsista Shin (ש)).
-    # Använd strängmetoden str.maketrans(from, to) för att mappa små bokstäver i det
-    # engelska alfabetet (lagrat i variabeln ascii_lowercase som tillhandahålls av
-    # modulen "string" till dess omvända ordning (genom att använde en slice som går
-    # bakåt ett steg i taget (-1) fån slutet till början [::-1]
-    atbash_table = str.maketrans(string.ascii_lowercase,
-                                 string.ascii_lowercase[::-1])
+    # endast små bokstäver. Använd strängmetoden str.maketrans(from, to) för att
+    # mappa små bokstäver i det engelska alfabetet (lagrat i variabeln
+    # ascii_lowercase som tillhandahålls av modulen "string" till dess omvända
+    # ordning (genom att använde en slice som går bakåt ett steg i taget (-1) fån
+    # slutet till början [::-1]
+    ascii_lowercase_reversed = ascii_lowercase[::-1]
+    atbash_table = str.maketrans(ascii_lowercase,
+                                 ascii_lowercase_reversed)
 
     # Använd översättningstabellen atbash_table på meddelandet (note) och returnera
-    # värdet (dvs. det dekrypterade meddelandet)
+    # värdet
     return(note.translate(atbash_table))
 
-# Läs det krypterade meddelandet från en fil (in_message.txt)
-with open('in_message.txt', 'r', encoding='utf-8') as in_file:
-    encoded_note = in_file.read()
-# NB: Eftersom atbash är en självinverserande chiffer kommer programmet fungera både
-# för chiffrering och dechiffrering beroende på om in_message.txt innehåller en
-# chiffrerad text eller en ochiffrerad text
+# Läs meddelandet från en fil (in_message.txt)
+with open('in_message.txt', 'r', encoding='utf-8') as f:
+    in_note = f.read()
 
-# Dechiffrera meddelandet med funktionen decipher_engine()
-deciphered_note = decipher_engine(encoded_note)
+# Dechiffrera/chiffrera meddelandet med funktionen atbash_cipher_engine()
+out_note = atbash_cipher_engine(in_note)
 
-# Skriv ut det dechiffrerade meddelandet till skärmen
-print(deciphered_note)
+# Skriv ut det (de)chiffrerade meddelandet till skärmen
+print(out_note)
 # ... och till en fil (out_message.txt)
-with open('out_message.txt', 'w', encoding='utf-8') as out_file:
-    out_file.write(deciphered_note)
+with open('out_message.txt', 'w', encoding='utf-8') as f:
+    f.write(out_note)
 
 
 # Tester
-def test_decipher_engine():
-    assert decipher_engine('abba') == 'zyyz'
-    assert decipher_engine('Aoo blfi yzhv ziv yvolmt gl fh!') == 'All your base are belong to us!'
-    assert decipher_engine('Wv droo mlg ivgfim blfi wzgz fmovhh blf trev fh $50.') == 'We will not return your data unless you give us $50.'
+def test_atbash_cipher_engine():
+    assert atbash_cipher_engine('abba') == 'zyyz'
+    assert atbash_cipher_engine('Aoo blfi yzhv ziv yvolmt gl fh!') == 'All your base are belong to us!'
+    assert atbash_cipher_engine('Wv droo mlg ivgfim blfi wzgz fmovhh blf trev fh $50.') == 'We will not return your data unless you give us $50.'
+    assert atbash_cipher_engine('Resistance is futile!') == 'Rvhrhgzmxv rh ufgrov!'
