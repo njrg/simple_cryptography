@@ -19,7 +19,9 @@
 # på om in_message.txt innehåller en chiffrerad text eller en ochiffrerad text.
 
 from string import ascii_lowercase as abc
+from string import ascii_uppercase as abc_up
 from string import ascii_letters
+from njrg import zip_strings
 
 def atbash_cipher_engine(note):
     # Definiera översättningstabell (translation table) för atbash-chiffret för
@@ -29,13 +31,16 @@ def atbash_cipher_engine(note):
     # ordning (genom att använde en slice som går bakåt ett steg i taget (-1) fån
     # slutet till början [::-1]
     zyx = abc[::-1]
+    zyx_up = abc_up[::-1]
+    abc_both_sv = zip_strings(abc + "åaö", abc_up + "ÅÄÖ")
+    zyx_both_sv = zip_strings("öäå" + zyx, "ÖÄÅ" + zyx_up)
 
     #atbash_table = str.maketrans(abc,
     #                             zyx)
     #atbash_table = str.maketrans(abc + "åäö",
     #                             "öäå" + zyx)
-    atbash_table = str.maketrans(ascii_letters, #+ "åäö" + "ÅÄÖ" + digits,
-                                 ascii_letters[::-1]) #digits[::-1] + "ÖÄÅ" + "öäå" + ascii_letters[::-1])
+    atbash_table = str.maketrans(abc_both_sv,
+                                 zyx_both_sv)
 
     # Använd översättningstabellen atbash_table på meddelandet (note) och returnera
     # värdet
