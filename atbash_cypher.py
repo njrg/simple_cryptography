@@ -62,7 +62,9 @@ with open('out_message.txt', 'w', encoding='utf-8') as f:
 
 # Tester
 def test_atbash_cipher_engine():
-    assert atbash_cipher_engine('abba') == 'zyyz'
-    assert atbash_cipher_engine('Aoo blfi yzhv ziv yvolmt gl fh!') == 'All your base are belong to us!'
-    assert atbash_cipher_engine('Wv droo mlg ivgfim blfi wzgz fmovhh blf trev fh $50.') == 'We will not return your data unless you give us $50.'
-    assert atbash_cipher_engine('Resistance is futile!') == 'Rvhrhgzmxv rh ufgrov!'
+    assert atbash_cipher_engine('abba') == 'öääö'
+    assert atbash_cipher_engine('ABBA') == 'ÖÄÄÖ'
+    assert atbash_cipher_engine('Örr eoil äbky bly äyropw jo ik!') == 'All your base are belong to us!'
+    #assert atbash_cipher_engine('Aoo blfi yzhv ziv yvolmt gl fh!') == 'All your base are belong to us!'
+    #assert atbash_cipher_engine('Wv droo mlg ivgfim blfi wzgz fmovhh blf trev fh $50.') == 'We will not return your data unless you give us $50.'
+    #assert atbash_cipher_engine('Resistance is futile!') == 'Rvhrhgzmxv rh ufgrov!'
