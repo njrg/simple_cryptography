@@ -1,5 +1,5 @@
 [project]
-name = "uppgift-1"
+name = "atbash-cypher"
 version = "0.1.0"
 description = "Projektuppgift 1"
 readme = "uppgift.md"
