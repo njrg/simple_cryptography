@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Nicolaus Raag
+
 # Programmet atbash_ascii_lowercase.py krypterar och dekrypterar text med
 # atbash-chiffret, där bara små bokstäver i det engelska alfabetet byts ut och alla
 # andra tecken står kvar. Atbash-chiffret översätter varje bokstav i alfabetet med
@@ -21,7 +24,7 @@
 from string import ascii_lowercase as abc
 from string import ascii_uppercase as abc_up
 from string import ascii_letters
-from njrg import zip_strings
+from njrgu import zip_strings
 
 def atbash_cipher_engine(note):
     # Definiera översättningstabell (translation table) för atbash-chiffret för
