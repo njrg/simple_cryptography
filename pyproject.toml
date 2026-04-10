@@ -1,9 +1,9 @@
 [project]
-name = "atbash-cypher"
+name = "simple_cryptography"
 version = "0.1.0"
-description = "Projektuppgift 1"
-readme = "uppgift.md"
-requires-python = ">=3.13"
+description = "Some simple, classical 'pen and paperr' ciphers, implemented in Python."
+readme = "README.md"
+requires-python = ">=3.14"
 dependencies = [
     "pytest>=8.3.3",
 ]
