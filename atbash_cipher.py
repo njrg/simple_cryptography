@@ -38,10 +38,10 @@ def atbash_cipher_engine(note):
     abc_both_sv = zip_strings(abc + "åaö", abc_up + "ÅÄÖ")
     zyx_both_sv = zip_strings("öäå" + zyx, "ÖÄÅ" + zyx_up)
 
-    atbash_table = str.maketrans(abc,
-                                 zyx)
-    #atbash_table = str.maketrans(abc_up,
-    #                             zyx_up)
+    #atbash_table = str.maketrans(abc,
+    #                             zyx)
+    atbash_table = str.maketrans(abc_up,
+                                 zyx_up)
     #atbash_table = str.maketrans(abc + "åäö",
     #                             "öäå" + zyx)
     #atbash_table = str.maketrans(abc_both_sv,
