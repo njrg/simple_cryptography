@@ -1,3 +1,7 @@
 # In-/Output Files
 in_message.txt
 out_message.txt
+
+# Python artifacts
+__pycache__/
+*.py[cod]
