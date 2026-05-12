@@ -19,6 +19,8 @@ Right now there are:
     - Because the Atbash cipher is self-inverting, the script works the same way for
       both encrypting and decrypting text. The input file will simply be encrypted if
       it contains plaintext and decrypted if it contains ciphertext.
+    - The script uses the `zip_strings` function from my
+      [njrgu repository](https://github.com/njrg/njrgu); you can get it there.
 
 ## Caesar Cipher
 
