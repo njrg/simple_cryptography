@@ -1,20 +1,11 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: MIT
 # Copyright (C) 2026 Nicolaus Raag
 
-# Programmet atbash_ascii_lowercase.py krypterar och dekrypterar text med
-# atbash-chiffret, där bara små bokstäver i det engelska alfabetet byts ut och alla
-# andra tecken står kvar. Atbash-chiffret översätter varje bokstav i alfabetet med
-# den motsvarande bokstaven på samma position i ett omvänd alfabet så att a blir z
-# och z blir a, b blir y och y blir b och så vidare. Det är ett gammal chiffer som
-# redan användes i den hebreiska biblen och vars namn kommer från det hebreiska
-# alfabetet, då första bokstaven Aleph (א) byts med sista bokstaven Tav (ת) [därav
-# AT-] och andra bokstaven Beth (ב) med nästsista Shin (ש) [därav -BaSH].
-#
-# Programmet atbash_ascii_lowercase.py har ett enkelt användargränssnitt: Det läser
-# in texten från filen in_message.txt som ska ligga i samma mapp därifrån programmet
-# körs (vilket inte måste vara mappen där programmet själv befinner sig i). Texten
-# kan antingen vara okrypterad eller krypterad enligt atbash-chiffret. Programmet
-# skapar då en ny fil, out_message.txt, som innehåller då texten från in_message.txt
+# Programmet atbash_cipher.py har ett enkelt användargränssnitt: Det läser in texten
+# från filen in_message.txt som ska ligga i samma mapp därifrån programmet körs
+# (vilket inte måste vara mappen där programmet själv befinner sig i). Texten kan
+# antingen vara okrypterad eller krypterad enligt atbash-chiffret. Programmet skapar
+# då en ny fil, out_message.txt, som innehåller då texten från in_message.txt
 # antingen i chiffrerad eller  ochiffrerad form, beroende på vad in_message.txt
 # innehöll.
 # NB: Eftersom atbash är en självinverserande chiffer fungerar programmet (och
