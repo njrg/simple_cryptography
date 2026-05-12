@@ -1,7 +1,7 @@
 [project]
 name = "simple_cryptography"
 version = "0.1.0"
-description = "Some simple, classical 'pen and paperr' ciphers, implemented in Python."
+description = "Some simple, classical 'pen and paper' ciphers, implemented in Python."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
